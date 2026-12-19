@@ -1,0 +1,21 @@
+{
+  "name": "demo-mariadb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Livre d'or : l'application d'essai de mapatacode, sur MariaDB.",
+  "main": "serveur.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "start": "node serveur.js",
+    "dev": "node --env-file-if-exists=.env serveur.js",
+    "build": "node scripts/construire.js",
+    "build:prod": "node scripts/construire.js --mode=prod",
+    "build:lent": "node scripts/construire.js --lent",
+    "build:echec": "node scripts/construire.js --echec"
+  },
+  "dependencies": {
+    "mysql2": "^3.15.0"
+  }
+}

@@ -1,0 +1,19 @@
+# La base de l'application.
+# - mapatacode lit ce fichier pour la reconnaître : moteur et version de l'image (MariaDB 11.8),
+#   détection sûre, « provision » proposé d'avance.
+# - En local, `docker compose up -d` la démarre pour développer (voir LISEZMOI.md).
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_USER: livre
+      MARIADB_PASSWORD: livre
+      MARIADB_DATABASE: livre
+      MARIADB_ROOT_PASSWORD: livre-racine
+    ports:
+      - "3306:3306"
+    volumes:
+      - donnees:/var/lib/mysql
+
+volumes:
+  donnees:
